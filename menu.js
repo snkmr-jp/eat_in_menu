@@ -1,9 +1,10 @@
 // スプレッドシート（CSV）を読み込んで、印刷用メニューを組み立てる。
 //
-// シートは上から順に読み、「種別」列で行の役割を決める。
-//   面     … 新しい面（105×265mm）を始める。名前=大見出し、補足=副題
+// 読み込むのは、スプレッドシートの「印刷用データ」タブ（面ごとのタブを自動でまとめたもの）。
+// 上から順に読み、「種別」列で行の役割を決める。
+//   面     … 新しい面（105×265mm）を始める。名前=大見出し、補足=副題（シート側で自動で入る）
 //   グループ … 面の中の見出し。名前=英語見出し、補足=日本語
-//   （空欄） … ふつうの品。価格が空なら ■ 付きの項目になる
+//   品     … ふつうの品（空欄でも同じ）。価格が空なら ■ 付きの項目になる
 //   サイズ  … 味ごとのサイズ別価格（8個 ¥650 / 4個 ¥350 [店内限定]）
 //   サブ   … 右寄せの追加行（だしつゆ追加 など）
 //   表     … 2列の価格表の1行
@@ -60,8 +61,11 @@
     rows.slice(1).forEach(function (cells, i) {
       var rec = { line: i + 2 };
       header.forEach(function (name, col) { rec[name] = (cells[col] || "").trim(); });
+      // 「非表示」はチェックボックス（TRUE / FALSE）。FALSE と空欄は表示する。
+      var hidden = rec["非表示"] && rec["非表示"].toUpperCase() !== "FALSE";
+      delete rec["非表示"];
       var blank = header.every(function (name) { return !rec[name]; });
-      if (!blank && !rec["非表示"]) records.push(rec);
+      if (!blank && !hidden) records.push(rec);
     });
     return records;
   }

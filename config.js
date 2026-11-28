@@ -12,5 +12,5 @@ window.MENU_CONFIG = {
 
   // Googleスプレッドシートの「ウェブに公開」で発行したCSVのURL。
   // 空 "" のあいだは、このリポジトリ内の menu.csv を表示します。
-  sheetCsvUrl: "",
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPmaf7G1ZcEx1hlajiQK3f4K4LDRtzlLnNGHkoiqyd3wJ9S5C5x7KkC_kZbUxClTXdAgaQNTY8Q0u6/pub?gid=1206296096&single=true&output=csv",
 };

@@ -1,33 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  印刷用メニュー（A4片面 / 中央山折り / 下端32mm裁断 / 仕上がり 105×265mm）
+
+  品名・価格はこのファイルではなく、Googleスプレッドシートで編集する。
+  （接続先は config.js、書き方は README.md を参照）
+
+  - 色は #000 のみ（クラフト紙・黒1色印刷のため、グレーや薄色は使わない）。
+-->
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>店内メニュー表</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 画面でだけ見える操作バー（印刷には出ません） -->
-  <div class="toolbar">
-    <span id="status">読み込み中…</span>
-    <span class="toolbar-buttons">
-      <button id="reload" type="button">最新の内容を読み込む</button>
-      <button id="print" type="button" class="primary">印刷する</button>
-    </span>
-  </div>
 
-  <!-- ここから下が、紙に印刷される部分 -->
-  <main class="sheet">
-    <header class="menu-header">
-      <h1 id="shop-name"></h1>
-      <p id="subtitle"></p>
-    </header>
-    <div id="menu" class="menu-body"></div>
-    <footer id="footer-note" class="menu-footer"></footer>
-  </main>
+<!-- 画面でだけ見える操作バー（印刷には出ません） -->
+<div class="toolbar">
+  <span id="status">読み込み中…</span>
+  <label><input type="checkbox" id="toggle-kraft">クラフト紙プレビュー</label>
+  <label><input type="checkbox" id="toggle-guides">ガイド表示</label>
+  <button type="button" id="btn-reload">最新の内容を読み込む</button>
+  <button type="button" id="btn-print">印刷/PDF保存</button>
+</div>
 
-  <script src="config.js"></script>
-  <script src="menu.js"></script>
+<!-- スプレッドシートの内容から、ここにA4のシートが作られる -->
+<div id="sheets"></div>
+
+<script src="config.js"></script>
+<script src="menu.js"></script>
 </body>
 </html>

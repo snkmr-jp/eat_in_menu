@@ -230,13 +230,24 @@
     }
   }
 
-  // 面の高さに収まらず、下が切れてしまう面を探す。
-  function findOverflow(panels) {
-    return panels.filter(function (p) {
-      var over = p.body.scrollHeight > p.body.clientHeight + 1;
-      p.section.classList.toggle("overflow", over);
-      return over;
-    }).map(function (p) { return p.title; });
+  // 面の高さに収まらない面は、余白を段階的に詰めて（fit-1〜3）1面に収める。
+  // それでも収まらない面を「はみ出し」として返す。
+  var FIT_LEVELS = ["fit-1", "fit-2", "fit-3"];
+  function isOver(p) { return p.body.scrollHeight > p.body.clientHeight + 1; }
+  function fitPanels(panels) {
+    var fitted = [], over = [];
+    panels.forEach(function (p) {
+      FIT_LEVELS.forEach(function (c) { p.section.classList.remove(c); });
+      for (var i = 0; i < FIT_LEVELS.length && isOver(p); i++) {
+        if (i > 0) p.section.classList.remove(FIT_LEVELS[i - 1]);
+        p.section.classList.add(FIT_LEVELS[i]);
+      }
+      var stillOver = isOver(p);
+      p.section.classList.toggle("overflow", stillOver);
+      if (stillOver) over.push(p.title);
+      else if (p.section.className.indexOf("fit-") !== -1) fitted.push(p.title);
+    });
+    return { fitted: fitted, over: over };
   }
 
   function setStatus(text, level) {
@@ -260,13 +271,15 @@
         // 文字幅が確定してから、はみ出しを調べる。
         return (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
           var notes = built.warnings.slice();
-          var over = findOverflow(built.panels);
-          if (over.length) notes.push("はみ出し: " + over.join("・") + "（行を減らしてください）");
+          var fit = fitPanels(built.panels);
+          var over = fit.over;
+          if (over.length) notes.push("はみ出し: " + over.join("・") + "（余白を詰めても入りません。行を減らしてください）");
           if (placeholderCount) notes.push("価格未定（000）が" + placeholderCount + "か所");
           var time = new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
           var source = usingLocal ? "menu.csv を表示中（スプレッドシート未接続）" : "スプレッドシートを表示中";
-          if (notes.length) setStatus("要確認: " + notes.join(" ／ "), "warn");
-          else setStatus(source + " ／ " + time + " 読み込み");
+          var fittedNote = fit.fitted.length ? " ／ 余白を詰めて表示: " + fit.fitted.join("・") : "";
+          if (notes.length) setStatus("要確認: " + notes.join(" ／ ") + fittedNote, "warn");
+          else setStatus(source + " ／ " + time + " 読み込み" + fittedNote);
         });
       })
       .catch(function (err) {

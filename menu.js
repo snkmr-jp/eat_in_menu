@@ -5,7 +5,7 @@
 //   面     … 新しい面（105×265mm）を始める。名前=大見出し、補足=副題（シート側で自動で入る）
 //   グループ … 面の中の見出し。名前=英語見出し、補足=日本語
 //   品     … ふつうの品（空欄でも同じ）。価格が空なら ■ 付きの項目になる
-//   サイズ  … 味ごとのサイズ別価格（8個 ¥650 / 4個 ¥350 [店内限定]）
+//   サイズ  … 味ごとのサイズ別価格（8個 650 / 4個 350 [店内限定]）
 //   サブ   … 右寄せの追加行（だしつゆ追加 など）
 //   表     … 2列の価格表の1行
 //   説明   … グループ内の説明文
@@ -71,15 +71,15 @@
   }
 
   // ---------- 価格 ----------
-  // 数字（¥やカンマ付きでも可）は「¥1,200」に整える。0 は未定の価格として「¥000」を出す。
+  // 数字（¥やカンマ付きでも可）は「1,200」に整える（¥は付けない）。0 は未定の価格として「000」を出す。
   // それ以外（時価 など）は書かれたまま出す。
   var placeholderCount = 0;
   function formatPrice(value) {
     var plain = value.replace(/[,，¥￥円\s]/g, "");
     if (!/^\d+$/.test(plain)) return value;
     var n = Number(plain);
-    if (n === 0) { placeholderCount++; return "¥000"; }
-    return "¥" + n.toLocaleString("ja-JP");
+    if (n === 0) { placeholderCount++; return "000"; }
+    return n.toLocaleString("ja-JP");
   }
 
   // ---------- 部品 ----------
@@ -262,7 +262,7 @@
           var notes = built.warnings.slice();
           var over = findOverflow(built.panels);
           if (over.length) notes.push("はみ出し: " + over.join("・") + "（行を減らしてください）");
-          if (placeholderCount) notes.push("価格未定（¥000）が" + placeholderCount + "か所");
+          if (placeholderCount) notes.push("価格未定（000）が" + placeholderCount + "か所");
           var time = new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
           var source = usingLocal ? "menu.csv を表示中（スプレッドシート未接続）" : "スプレッドシートを表示中";
           if (notes.length) setStatus("要確認: " + notes.join(" ／ "), "warn");

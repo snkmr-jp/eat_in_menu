@@ -2,6 +2,9 @@
 
 Googleスプレッドシートに書いたメニューを、印刷用メニュー（A4片面 / 中央山折り / 下端32mm裁断 / 仕上がり 105×265mm）として表示するページです。
 
+- メニュー表ページ: https://snkmr-jp.github.io/eat_in_menu/
+- スプレッドシート: https://docs.google.com/spreadsheets/d/1lTzdrRoU52rLtp83x5dz_RqSYt3VWyRlzXWPeUTNog8/edit
+
 ```
 Googleスプレッドシート（品名・価格を編集する場所）
         ↓ ページを開くたびに自動で読み込み

@@ -68,6 +68,14 @@ body {
   line-height: 1.3;
   padding-left: 0.32em; /* letter-spacing の右余白を相殺して中央に */
 }
+/* ロゴ画像（元画像 1542×237px の比率で場所を先に確保し、読み込み前後で高さが変わらないようにする） */
+.brand-logo {
+  display: block;
+  width: 56mm;
+  height: auto;
+  aspect-ratio: 1542 / 237;
+  margin: 0 auto;
+}
 .title {
   margin: 2.5mm 0 0;
   font-size: 34pt;

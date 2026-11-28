@@ -4,6 +4,11 @@ window.MENU_CONFIG = {
   // 各面のいちばん上に出る店名
   brand: "SANTA DELICA",
 
+  // 各面のいちばん上に出すロゴ画像（"" にすると上の店名を文字で出す）
+  //   logo-black.png … 黒1色（黒1色印刷用。ふだんはこちら）
+  //   logo-color.png … 元の色のまま（カラー印刷するとき用）
+  logo: "logo-black.png",
+
   // 各面のいちばん下に出る一文（不要なら "" にする）
   footer: "ALL PRICES INCLUDE TAX",
 

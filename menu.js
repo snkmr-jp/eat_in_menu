@@ -163,7 +163,14 @@
       flushTable();
       var section = el("section", "panel");
       var head = el("header", "panel-head");
-      head.appendChild(el("div", "brand", config.brand || ""));
+      if (config.logo) {
+        var logo = el("img", "brand-logo");
+        logo.src = config.logo;
+        logo.alt = config.brand || "";
+        head.appendChild(logo);
+      } else {
+        head.appendChild(el("div", "brand", config.brand || ""));
+      }
       head.appendChild(el("h1", "title", rec["名前"]));
       if (rec["補足"]) head.appendChild(el("div", "subtitle", rec["補足"]));
       var body = el("div", "panel-body");

@@ -71,7 +71,7 @@ body {
 /* ロゴ画像（元画像 1542×237px の比率で場所を先に確保し、読み込み前後で高さが変わらないようにする） */
 .brand-logo {
   display: block;
-  width: 56mm;
+  width: 46mm;
   height: auto;
   aspect-ratio: 1542 / 237;
   margin: 0 auto;

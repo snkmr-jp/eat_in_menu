@@ -2,7 +2,7 @@
 //
 // 読み込むのは、スプレッドシートの「印刷用データ」タブ（面ごとのタブを自動でまとめたもの）。
 // 上から順に読み、「種別」列で行の役割を決める。
-//   面     … 新しい面（105×265mm）を始める。名前=大見出し、補足=副題（シート側で自動で入る）
+//   面     … 新しい面（105×297mm）を始める。名前=大見出し、補足=副題（シート側で自動で入る）
 //   グループ … 面の中の見出し。名前=英語見出し、補足=日本語
 //   品     … ふつうの品（空欄でも同じ）。価格が空なら ■ 付きの項目になる
 //   サイズ  … 味ごとのサイズ別価格（8個 650 / 4個 350 [店内限定]）
@@ -212,7 +212,6 @@
   // 面を2つずつA4のシートに並べる（1つ目=左面、2つ目=右面）。
   function render(panels) {
     sheetsEl.textContent = "";
-    var total = Math.ceil(panels.length / 2);
     for (var i = 0; i < panels.length; i += 2) {
       var sheet = el("div", "sheet");
       panels[i].section.classList.add("panel--left");
@@ -221,11 +220,6 @@
         panels[i + 1].section.classList.add("panel--right");
         sheet.appendChild(panels[i + 1].section);
       }
-      var trim = el("div", "trim");
-      trim.appendChild(el("div", "trim-fold"));
-      trim.appendChild(el("div", "trim-note", config.trimNote || ""));
-      trim.appendChild(el("div", "trim-no", (i / 2 + 1) + "/" + total));
-      sheet.appendChild(trim);
       sheetsEl.appendChild(sheet);
     }
   }

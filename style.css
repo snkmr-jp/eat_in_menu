@@ -30,12 +30,12 @@ body {
   break-after: auto;
 }
 
-/* ===== パネル（105×265mm の面） ===== */
+/* ===== パネル（105×297mm の面。A4を中央で山折りした1面） ===== */
 .panel {
   position: absolute;
   top: 0;
   width: 105mm;
-  height: 265mm;
+  height: 297mm;
   display: flex;
   flex-direction: column;
   /* 安全余白: 上10 / 下10、外側10 / 折り目側9 */
@@ -185,37 +185,6 @@ body {
   line-height: 1.3;
 }
 
-/* ===== トリムゾーン（y=265〜297mm、裁断で消える） ===== */
-.trim {
-  position: absolute;
-  left: 0;
-  top: 265mm;
-  width: 210mm;
-  height: 32mm;
-  font-size: 9pt;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.trim-note {
-  position: absolute;
-  left: 10mm;
-  top: 10mm;
-}
-.trim-no {
-  position: absolute;
-  right: 10mm;
-  top: 10mm;
-}
-/* 折り位置の目印（x=105mm、裁断線より下のみ、長さ6mm・0.3mm線） */
-.trim-fold {
-  position: absolute;
-  left: calc(105mm - 0.15mm);
-  top: 3mm;
-  width: 0.3mm;
-  height: 6mm;
-  background: #000;
-}
-
 /* ===== 画面表示（プレビュー専用） ===== */
 @media screen {
   body {
@@ -259,7 +228,6 @@ body {
 
   /* ガイド（画面上のみ） */
   body.guides .sheet::before,
-  body.guides .sheet::after,
   body.guides .panel::after {
     content: "";
     position: absolute;
@@ -272,13 +240,6 @@ body {
     top: 0;
     height: 297mm;
     border-left: 1px dashed rgba(220, 0, 120, 0.7);
-  }
-  /* 裁断線 y=265mm */
-  body.guides .sheet::after {
-    left: 0;
-    top: 265mm;
-    width: 210mm;
-    border-top: 1px dashed rgba(220, 0, 0, 0.7);
   }
   /* 安全余白の枠 */
   body.guides .panel::after {

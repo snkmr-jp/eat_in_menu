@@ -280,8 +280,17 @@ body {
   margin-top: 0;
 }
 .item--sizes .name {
+  flex: 1 0 100%;             /* 品名の行を横いっぱいに使う */
+  display: flex;
+  align-items: baseline;
   font-size: 14pt;            /* 品名を大きく */
   font-weight: 900;
+}
+/* 補足（トッピング可否の記号など）は、品名の行の右端にそろえる */
+.item--sizes .name .note {
+  margin-left: auto;
+  padding-left: 2mm;
+  white-space: nowrap;
 }
 .item--sizes .sizes {
   flex: 1 0 100%;   /* 全行とも価格は2行目に右寄せで揃える */
